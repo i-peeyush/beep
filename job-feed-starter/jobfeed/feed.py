@@ -8,7 +8,7 @@ def load(path="data/jobs.json"):
         return json.load(f)
 
 def normalize_city(city):
-    c = city.strip()
+    c = city.strip().lower() #converted to lower
     return CITY_ALIASES.get(c, c.title())
 
 def min_years(experience):
@@ -17,7 +17,7 @@ def min_years(experience):
     if "fresher" in e or "intern" in e:
         return 0
     nums = re.findall(r"\d+", e)
-    return min(int(n) for n in nums) if nums else None
+    return min(int(n) for n in nums) if nums else None #ensures the smallest number is returned even if a phrase orders numbers unusually
 
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
