@@ -8,7 +8,7 @@ def load(path="data/jobs.json"):
         return json.load(f)
 
 def normalize_city(city):
-    c = city.strip().lower()
+    c = city.strip()
     return CITY_ALIASES.get(c, c.title())
 
 def min_years(experience):
